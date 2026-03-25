@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 
+import { getRuntimePathConfig } from '@/config/runtime'
 import type { CurrentUser, PathConfig } from '@/types/shell'
 
 const PATH_CONFIG_KEY = 'pathConfig'
@@ -32,6 +33,14 @@ export const useShellStore = defineStore('shell', () => {
     pathConfig.value = parseStorageValue<PathConfig>(PATH_CONFIG_KEY)
     currentApp.value = window.sessionStorage.getItem(CURRENT_APP_KEY)
     currentUser.value = parseStorageValue<CurrentUser>(CURRENT_USER_KEY)
+
+    if (!pathConfig.value) {
+      pathConfig.value = getRuntimePathConfig()
+    }
+
+    if (!currentApp.value && pathConfig.value?.application) {
+      currentApp.value = pathConfig.value.application
+    }
   }
 
   function setPathConfig(value: PathConfig | null) {

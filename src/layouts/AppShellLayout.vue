@@ -4,23 +4,24 @@ import { ElMessage } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useShellBridge } from '@/bridge/shellBridge'
-import { useShellStore } from '@/stores/shell'
+import PortalMenuTree from '@/components/navigation/PortalMenuTree.vue'
+import { usePortalBootstrap } from '@/composables/usePortalBootstrap'
 import { useTabsStore } from '@/stores/tabs'
+import { buildLegacyRuntimeRoute } from '@/utils/portal'
+import type { PortalMenuNode } from '@/types/portal'
 
 const route = useRoute()
 const router = useRouter()
 const shellBridge = useShellBridge()
-const shellStore = useShellStore()
 const tabsStore = useTabsStore()
-
-shellStore.bootstrapFromStorage()
+const { portalStore, shellStore } = usePortalBootstrap()
 
 const currentRouteTitle = computed(() => {
   const title = route.meta.title
   return typeof title === 'string' ? title : '未命名页面'
 })
 
-const sideMenus = computed(() => [
+const systemMenus = computed(() => [
   {
     key: '/home',
     title: '首页',
@@ -32,6 +33,11 @@ const sideMenus = computed(() => [
     description: '用于承接遗留页面接入',
   },
 ])
+
+const activeMenuKey = computed(() => {
+  const queryMenuKey = route.query.menuKey
+  return typeof queryMenuKey === 'string' && queryMenuKey ? queryMenuKey : route.path
+})
 
 watch(
   () => route.fullPath,
@@ -50,6 +56,39 @@ watch(
 
 function handleMenuSelect(path: string) {
   router.push(path)
+}
+
+async function handleTopEntryChange(entryKey: string) {
+  const entry = await portalStore.selectTopEntry(entryKey)
+  if (!entry) {
+    return
+  }
+
+  if (entry.mode === 'customize' && entry.isLeaf && entry.targetUrl) {
+    await shellBridge.openTab({
+      key: entry.key,
+      title: entry.title,
+      route: `/legacy-runtime?title=${encodeURIComponent(entry.title)}&target=${encodeURIComponent(entry.targetUrl)}&menuKey=${encodeURIComponent(entry.key)}&app=${encodeURIComponent(entry.appNo ?? '')}`,
+      app: entry.appNo,
+      closable: true,
+    })
+  }
+}
+
+async function handlePortalMenuSelect(menu: PortalMenuNode) {
+  if (!menu.targetUrl) {
+    ElMessage.warning(`菜单 ${menu.title} 暂无可用地址`)
+    return
+  }
+
+  const routePath = buildLegacyRuntimeRoute(menu)
+  await shellBridge.openTab({
+    key: menu.key,
+    title: menu.title,
+    route: routePath,
+    app: menu.appNo,
+    closable: true,
+  })
 }
 
 function handleTabClick(tabKey: string) {
@@ -87,6 +126,25 @@ function openLegacyRuntimeTab() {
       </div>
 
       <div class="shell-header__meta">
+        <el-select
+          v-if="portalStore.hasTopEntries"
+          :model-value="portalStore.activeTopKey"
+          class="shell-app-switcher"
+          placeholder="选择应用"
+          @change="handleTopEntryChange"
+        >
+          <el-option
+            v-for="entry in portalStore.topEntries"
+            :key="entry.key"
+            :label="entry.title"
+            :value="entry.key"
+          >
+            <div class="shell-option">
+              <strong>{{ entry.title }}</strong>
+              <span>{{ entry.subtitle || entry.appNo || entry.mode }}</span>
+            </div>
+          </el-option>
+        </el-select>
         <span class="shell-badge">
           当前应用：{{ shellStore.application ?? '未初始化' }}
         </span>
@@ -101,17 +159,30 @@ function openLegacyRuntimeTab() {
       <el-aside class="shell-aside" width="240px">
         <div class="shell-aside__title">导航</div>
         <el-menu
-          :default-active="route.path"
+          :default-active="activeMenuKey"
           class="shell-menu"
-          @select="handleMenuSelect"
+          unique-opened
         >
-          <el-menu-item v-for="menu in sideMenus" :key="menu.key" :index="menu.key">
-            <div class="shell-menu__item">
-              <strong>{{ menu.title }}</strong>
-              <span>{{ menu.description }}</span>
-            </div>
-          </el-menu-item>
+          <PortalMenuTree :items="portalStore.sideMenus" @select="handlePortalMenuSelect" />
+
+          <el-menu-item-group title="系统入口">
+            <el-menu-item
+              v-for="menu in systemMenus"
+              :key="menu.key"
+              :index="menu.key"
+              @click="handleMenuSelect(menu.key)"
+            >
+              <div class="shell-menu__item">
+                <strong>{{ menu.title }}</strong>
+                <span>{{ menu.description }}</span>
+              </div>
+            </el-menu-item>
+          </el-menu-item-group>
         </el-menu>
+
+        <p v-if="portalStore.errorMessage" class="shell-error">
+          {{ portalStore.errorMessage }}
+        </p>
       </el-aside>
 
       <el-main class="shell-content">

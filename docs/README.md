@@ -17,6 +17,8 @@
   - 宿主桥接层的接口约束和兼容策略
 - [03-migration-plan.md](./03-migration-plan.md)
   - 从 `saas` 与 `l-pc-front` 迁移到新主壳的分阶段计划
+- [04-runtime-configuration.md](./04-runtime-configuration.md)
+  - 主壳独立运行时的环境变量和上下文注入约定
 
 ## 当前边界
 

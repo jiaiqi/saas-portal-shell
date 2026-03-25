@@ -1,9 +1,21 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 
 import { useShellBridge } from '@/bridge/shellBridge'
 
+const route = useRoute()
 const shellBridge = useShellBridge()
+
+const target = computed(() => {
+  const value = route.query.target
+  return typeof value === 'string' ? value : ''
+})
+
+const targetTitle = computed(() => {
+  const value = route.query.title
+  return typeof value === 'string' ? value : '旧页面运行时'
+})
 
 const diagnostics = computed(() => [
   {
@@ -26,13 +38,19 @@ const diagnostics = computed(() => [
     <div class="panel__header">
       <div>
         <p class="panel__eyebrow">Legacy Runtime</p>
-        <h1 class="panel__title">旧页面运行时占位</h1>
+        <h1 class="panel__title">{{ targetTitle }}</h1>
       </div>
       <p class="panel__desc">
         该页面用于后续接入 `l-pc-front` 的遗留运行时。当前阶段主要验证主壳对宿主上下文的
-        读取和 tabs 跳转行为。
+        读取、菜单跳转和旧地址承接行为。
       </p>
     </div>
+
+    <article class="card card--full" v-if="target">
+      <h2>目标地址</h2>
+      <p class="legacy-target">{{ target }}</p>
+      <iframe class="legacy-frame" :src="target" title="legacy runtime" />
+    </article>
 
     <article class="card card--full">
       <h2>桥接诊断</h2>

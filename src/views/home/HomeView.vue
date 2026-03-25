@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+import { usePortalStore } from '@/stores/portal'
 import { useShellStore } from '@/stores/shell'
 
+const portalStore = usePortalStore()
 const shellStore = useShellStore()
 
 const summaryRows = computed(() => [
@@ -17,6 +19,21 @@ const summaryRows = computed(() => [
   {
     label: '当前用户',
     value: shellStore.currentUser?.user_disp ?? '未注入',
+  },
+])
+
+const portalRows = computed(() => [
+  {
+    label: '顶部入口数量',
+    value: String(portalStore.topEntries.length),
+  },
+  {
+    label: '当前视图模式',
+    value: portalStore.viewMode || 'default',
+  },
+  {
+    label: '侧边菜单数量',
+    value: String(portalStore.sideMenus.length),
   },
 ])
 </script>
@@ -48,6 +65,16 @@ const summaryRows = computed(() => [
         <h2>状态快照</h2>
         <dl class="meta-list">
           <template v-for="row in summaryRows" :key="row.label">
+            <dt>{{ row.label }}</dt>
+            <dd>{{ row.value }}</dd>
+          </template>
+        </dl>
+      </article>
+
+      <article class="card">
+        <h2>导航接入状态</h2>
+        <dl class="meta-list">
+          <template v-for="row in portalRows" :key="row.label">
             <dt>{{ row.label }}</dt>
             <dd>{{ row.value }}</dd>
           </template>

@@ -67,6 +67,21 @@ button {
   gap: 12px;
 }
 
+.shell-app-switcher {
+  width: 240px;
+}
+
+.shell-option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shell-option span {
+  color: #708295;
+  font-size: 12px;
+}
+
 .shell-badge {
   display: inline-flex;
   align-items: center;
@@ -113,6 +128,24 @@ button {
 .shell-menu__item span {
   color: #708295;
   font-size: 12px;
+}
+
+.shell-menu__branch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shell-menu__branch span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.shell-error {
+  margin: 16px 0 0;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .shell-content {
@@ -264,6 +297,20 @@ button {
   word-break: break-word;
   font-size: 13px;
   line-height: 1.6;
+}
+
+.legacy-target {
+  margin: 0 0 16px;
+  color: #475467;
+  word-break: break-all;
+}
+
+.legacy-frame {
+  width: 100%;
+  min-height: 640px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  background: #fff;
 }
 
 @media (max-width: 960px) {
