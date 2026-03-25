@@ -21,6 +21,8 @@
   - 主壳独立运行时的环境变量和上下文注入约定
 - [05-build-optimization.md](./05-build-optimization.md)
   - 主壳当前的按需引入和分包策略
+- [06-admin-experience-upgrade.md](./06-admin-experience-upgrade.md)
+  - 主壳 UI、交互和后台通用能力增强方案
 
 ## 当前边界
 
