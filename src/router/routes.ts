@@ -1,8 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router'
 
 import AppShellLayout from '@/layouts/AppShellLayout.vue'
-import HomeView from '@/views/home/HomeView.vue'
-import LegacyRuntimeView from '@/views/legacy/LegacyRuntimeView.vue'
 
 export const routes: RouteRecordRaw[] = [
   {
@@ -16,7 +14,7 @@ export const routes: RouteRecordRaw[] = [
       {
         path: 'home',
         name: 'home',
-        component: HomeView,
+        component: () => import('@/views/home/HomeView.vue'),
         meta: {
           title: '首页',
           tabKey: '/home',
@@ -26,7 +24,7 @@ export const routes: RouteRecordRaw[] = [
       {
         path: 'legacy-runtime',
         name: 'legacy-runtime',
-        component: LegacyRuntimeView,
+        component: () => import('@/views/legacy/LegacyRuntimeView.vue'),
         meta: {
           title: '旧页面运行时',
           tabKey: '/legacy-runtime',

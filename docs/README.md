@@ -19,6 +19,8 @@
   - 从 `saas` 与 `l-pc-front` 迁移到新主壳的分阶段计划
 - [04-runtime-configuration.md](./04-runtime-configuration.md)
   - 主壳独立运行时的环境变量和上下文注入约定
+- [05-build-optimization.md](./05-build-optimization.md)
+  - 主壳当前的按需引入和分包策略
 
 ## 当前边界
 

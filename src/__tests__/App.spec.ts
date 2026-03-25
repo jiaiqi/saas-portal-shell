@@ -1,5 +1,4 @@
 import { mount } from '@vue/test-utils'
-import ElementPlus from 'element-plus'
 import { createPinia } from 'pinia'
 import { describe, expect, it } from 'vitest'
 
@@ -13,7 +12,7 @@ describe('App', () => {
 
     const wrapper = mount(App, {
       global: {
-        plugins: [createPinia(), router, ElementPlus],
+        plugins: [createPinia(), router],
       },
     })
 
