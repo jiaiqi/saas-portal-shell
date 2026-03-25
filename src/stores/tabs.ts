@@ -64,9 +64,22 @@ export const useTabsStore = defineStore('tabs', () => {
     }
   }
 
+  function closeOtherTabs(key: string) {
+    const keeping = items.value.find((item) => item.key === key)
+    items.value = items.value.filter((item) => item.key === defaultTab.key || item.key === key)
+    activeKey.value = keeping?.key ?? defaultTab.key
+  }
+
+  function closeAllTabs() {
+    items.value = [defaultTab]
+    activeKey.value = defaultTab.key
+  }
+
   return {
     activateTab,
     activeKey,
+    closeAllTabs,
+    closeOtherTabs,
     closeTab,
     ensureTab,
     items,

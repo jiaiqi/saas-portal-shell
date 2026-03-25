@@ -23,6 +23,7 @@ function handleSelect(item: PortalMenuNode) {
     <el-sub-menu v-if="item.children.length > 0" :index="item.key">
       <template #title>
         <div class="shell-menu__branch">
+          <span class="shell-menu__glyph">{{ item.title.slice(0, 1) }}</span>
           <strong>{{ item.title }}</strong>
           <span v-if="item.waitNum">{{ item.waitNum }}</span>
         </div>
@@ -32,6 +33,7 @@ function handleSelect(item: PortalMenuNode) {
 
     <el-menu-item v-else :index="item.key" @click="handleSelect(item)">
       <div class="shell-menu__item">
+        <span class="shell-menu__glyph">{{ item.title.slice(0, 1) }}</span>
         <strong>{{ item.title }}</strong>
         <span v-if="item.appNo">{{ item.appNo }}</span>
       </div>

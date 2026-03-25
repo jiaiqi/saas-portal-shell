@@ -1,4 +1,5 @@
 import type { LegacyMenuEntry, LegacyTopEntry, PortalMenuNode, PortalTopEntry } from '@/types/portal'
+import type { QuickAccessItem } from '@/types/ui'
 
 function resolveLegacyTargetUrl(entry: Pick<LegacyMenuEntry, 'href' | 'init_params' | 'menu_url'>): string {
   const rawUrl = entry.href || entry.menu_url || ''
@@ -124,4 +125,49 @@ export function buildLegacyRuntimeRoute(menu: PortalMenuNode): string {
   }
 
   return `/legacy-runtime?${query.toString()}`
+}
+
+export function flattenPortalMenus(nodes: PortalMenuNode[]): PortalMenuNode[] {
+  const result: PortalMenuNode[] = []
+
+  function walk(items: PortalMenuNode[]) {
+    for (const item of items) {
+      result.push(item)
+      if (item.children.length > 0) {
+        walk(item.children)
+      }
+    }
+  }
+
+  walk(nodes)
+  return result
+}
+
+export function findMenuTrail(nodes: PortalMenuNode[], key: string): PortalMenuNode[] {
+  for (const node of nodes) {
+    if (node.key === key) {
+      return [node]
+    }
+
+    if (node.children.length > 0) {
+      const childTrail = findMenuTrail(node.children, key)
+      if (childTrail.length > 0) {
+        return [node, ...childTrail]
+      }
+    }
+  }
+
+  return []
+}
+
+export function toQuickAccessItem(menu: PortalMenuNode): QuickAccessItem {
+  return {
+    key: menu.key,
+    title: menu.title,
+    route: buildLegacyRuntimeRoute(menu),
+    appNo: menu.appNo,
+    menuNo: menu.menuNo,
+    targetUrl: menu.targetUrl,
+    description: menu.appNo || menu.pageType || '菜单入口',
+  }
 }
