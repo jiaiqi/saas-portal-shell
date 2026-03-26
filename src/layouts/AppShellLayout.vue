@@ -9,6 +9,7 @@ import ShellHeaderBar from '@/components/shell/ShellHeaderBar.vue'
 import ShellNotificationDrawer from '@/components/shell/ShellNotificationDrawer.vue'
 import ShellSidebarPanel from '@/components/shell/ShellSidebarPanel.vue'
 import ShellTabsBar from '@/components/shell/ShellTabsBar.vue'
+import { useLegacyHostBridge } from '@/composables/useLegacyHostBridge'
 import { usePortalBootstrap } from '@/composables/usePortalBootstrap'
 import { useShellExperience } from '@/composables/useShellExperience'
 import { useTabsStore } from '@/stores/tabs'
@@ -24,6 +25,8 @@ const tabsStore = useTabsStore()
 const { portalStore, shellStore } = usePortalBootstrap()
 const { toggleFullscreen } = useShellExperience()
 const uiStore = useUiStore()
+
+useLegacyHostBridge()
 
 const currentRouteTitle = computed(() => {
   const title = route.meta.title

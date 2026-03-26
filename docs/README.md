@@ -23,6 +23,8 @@
   - 主壳当前的按需引入和分包策略
 - [06-admin-experience-upgrade.md](./06-admin-experience-upgrade.md)
   - 主壳 UI、交互和后台通用能力增强方案
+- [07-legacy-host-bridge.md](./07-legacy-host-bridge.md)
+  - 新主壳向遗留页面暴露的宿主兼容对象与 tabs 持久化说明
 
 ## 当前边界
 

@@ -7,6 +7,16 @@ import { useShellBridge } from '@/bridge/shellBridge'
 const route = useRoute()
 const shellBridge = useShellBridge()
 
+const frameApp = computed(() => {
+  const value = route.query.app
+  return typeof value === 'string' ? value : shellBridge.getCurrentApp() ?? ''
+})
+
+const frameMenuNo = computed(() => {
+  const value = route.query.menuNo
+  return typeof value === 'string' ? value : ''
+})
+
 const target = computed(() => {
   const value = route.query.target
   return typeof value === 'string' ? value : ''
@@ -49,7 +59,14 @@ const diagnostics = computed(() => [
     <article class="card card--full" v-if="target">
       <h2>目标地址</h2>
       <p class="legacy-target">{{ target }}</p>
-      <iframe class="legacy-frame" :src="target" title="legacy runtime" />
+      <iframe
+        class="legacy-frame"
+        :src="target"
+        :data-app="frameApp"
+        :data-menu-no="frameMenuNo"
+        loading="lazy"
+        title="legacy runtime"
+      />
     </article>
 
     <article class="card card--full">

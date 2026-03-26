@@ -38,3 +38,25 @@ export interface ShellBridge {
   getSessionState<T>(key: string): T | null
   setSessionState<T>(key: string, value: T | null): void
 }
+
+export interface LegacyTabApi {
+  addTab(tab: OpenTabPayload): Promise<void>
+  replaceTab(tab: OpenTabPayload): Promise<void>
+  closeTab(key: string): Promise<void>
+}
+
+export interface LegacyShellGlobals {
+  pathConfig?: PathConfig
+  user?: CurrentUser | null
+  tab?: LegacyTabApi
+  __SAAS_SHELL_BRIDGE__?: ShellBridge
+}
+
+declare global {
+  interface Window {
+    pathConfig?: PathConfig
+    user?: CurrentUser | null
+    tab?: LegacyTabApi
+    __SAAS_SHELL_BRIDGE__?: ShellBridge
+  }
+}
