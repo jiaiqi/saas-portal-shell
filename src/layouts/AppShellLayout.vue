@@ -290,7 +290,7 @@ function handleBreadcrumbNavigate(path: string) {
 </script>
 
 <template>
-  <el-container class="shell-layout shell-layout--admin">
+  <el-container direction="vertical" class="shell-layout shell-layout--admin">
     <ShellHeaderBar
       :top-entries="portalStore.topEntries"
       :active-top-key="portalStore.activeTopKey"
