@@ -30,7 +30,15 @@ export function useLegacyHostBridge() {
       assignLegacyGlobals(window)
 
       try {
-        if (window.top && window.top === window) {
+        if (window.parent && window.parent !== window) {
+          assignLegacyGlobals(window.parent)
+        }
+      } catch {
+        // Ignore cross-origin access issues.
+      }
+
+      try {
+        if (window.top) {
           assignLegacyGlobals(window.top)
         }
       } catch {
